@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SASUKE STORE | BY PINZZ</title>
+    <style>
+        /* CSS UNTUK TAMPILAN GAHAR & KONSISTEN */
+        body, html {
+            margin: 0; padding: 0; height: 100%;
+            font-family: 'Courier New', Courier, monospace;
+            background: #000; color: #fff;
+        }
+
+        /* BACKGROUND SASUKE TETAP DI SEMUA HALAMAN */
+        .global-bg {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: url('https://wallpaperaccess.com/full/156470.jpg') no-repeat center center/cover;
+            filter: brightness(35%) contrast(110%);
+            z-index: -1;
+        }
+
+        /* LOADING SCREEN */
+        #loading-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.85); /* Transparan dikit biar bg kelihatan */
+            display: none; flex-direction: column;
+            justify-content: center; align-items: center; z-index: 999;
+        }
+
+        .loader-bar {
+            width: 300px; height: 5px; background: #222;
+            border-radius: 10px; margin-top: 20px; border: 1px solid #6a0dad;
+        }
+
+        .progress {
+            width: 0%; height: 100%; background: #6a0dad;
+            box-shadow: 0 0 15px #6a0dad; transition: 0.1s;
+        }
+
+        /* MAIN UI */
+        .container { text-align: center; padding-top: 15%; position: relative; }
+        h1 { font-size: 3.5rem; text-shadow: 0 0 20px #6a0dad; letter-spacing: 10px; }
+        
+        .btn-masuk {
+            padding: 20px 60px; font-size: 1.5rem; background: rgba(106, 13, 173, 0.2);
+            border: 2px solid #6a0dad; color: #fff; cursor: pointer;
+            box-shadow: 0 0 10px #6a0dad; transition: 0.4s;
+        }
+
+        .btn-masuk:hover { background: #6a0dad; box-shadow: 0 0 30px #6a0dad; transform: scale(1.05); }
+
+        /* PRODUCT GRID */
+        #shop-section { display: none; padding: 50px 20px; overflow-y: auto; height: 100vh; box-sizing: border-box; }
+        .grid-container {
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); 
+            gap: 25px; max-width: 1200px; margin: auto; padding-bottom: 50px;
+        }
+
+        .card {
+            background: rgba(0, 0, 0, 0.7); border: 1px solid #6a0dad;
+            padding: 20px; border-radius: 10px; text-align: center;
+            backdrop-filter: blur(5px); transition: 0.3s;
+        }
+
+        .card:hover { border-color: #fff; transform: translateY(-5px); box-shadow: 0 0 20px rgba(106, 13, 173, 0.5); }
+        .card img { width: 100%; height: 180px; object-fit: cover; border-radius: 5px; margin-bottom: 15px; }
+        .price { color: #6a0dad; font-size: 1.2rem; font-weight: bold; margin: 10px 0; border: 1px dashed #6a0dad; padding: 5px; }
+
+        .btn-beli {
+            display: inline-block; width: 100%; padding: 12px 0;
+            background: #6a0dad; color: #fff; text-decoration: none;
+            font-weight: bold; border-radius: 3px; transition: 0.3s;
+        }
+
+        #status-text { letter-spacing: 3px; color: #6a0dad; text-shadow: 0 0 10px #6a0dad; }
+    </style>
+</head>
+<body>
+
+    <div class="global-bg"></div>
+
+    <audio id="sasukeAudio" loop>
+        <source src="sasuke-music.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="loading-overlay">
+        <h2 id="status-text">SHARINGAN ACTIVATING...</h2>
+        <div class="loader-bar"><div class="progress" id="bar"></div></div>
+        <h1 id="percent">0%</h1>
+    </div>
+
+    <div class="container" id="landing">
+        <h1 style="margin-bottom: 10px;">UCHIHA STORE</h1>
+        <p style="letter-spacing: 5px; color: #6a0dad;">EXCLUSIVE BY PINZZ</p><br><br>
+        <button class="btn-masuk" onclick="startSystem()">ENTER SYSTEM</button>
+    </div>
+
+    <div id="shop-section">
+        <h2 style="text-align:center; letter-spacing:5px; margin-bottom:40px; text-shadow: 0 0 15px #6a0dad;">LIST LAYANAN PINZZ</h2>
+        <div class="grid-container">
+            
+            <div class="card">
+                <img src="sasuke1.jpg" alt="Jasbug">
+                <h3>JASBUG</h3>
+                <p class="price">Rp 5k - 20k</p>
+                <a href="https://wa.me/6285545245631?text=Halo%20bang%20pinzz%20mau%20order%20Jasbug" class="btn-beli">BELI SEKARANG</a>
+            </div>
+
+            <div class="card">
+                <img src="sasuke2.jpg" alt="Cari Akun">
+                <h3>CARIIN AKUN</h3>
+                <p class="price">SPEK CHAT WA</p>
+                <a href="https://wa.me/6285545245631?text=bang%20pinzz%20cariin%20akun%20spek%20dewa" class="btn-beli">HUBUNGI WA</a>
+            </div>
+
+            <div class="card">
+                <img src="sasuke3.jpg" alt="Jual Akun">
+                <h3>JUAL AKUN</h3>
+                <p class="price">COCOK HARGA ANGKUT</p>
+                <a href="https://wa.me/6285545245631?text=Saya%20mau%20jual%20akun%20bang%20pinzz" class="btn-beli">TAWARKAN KE WA</a>
+            </div>
+
+            <div class="card">
+                <img src="sasuke5.jpg" alt="Beli Akun">
+                <h3>BELI AKUN</h3>
+                <p class="price">STOK TERSEDIA</p>
+                <a href="https://wa.me/6285545245631?text=Bang%20pinzz%20liat%20stok%20akun%20ready" class="btn-beli">CEK STOK</a>
+            </div>
+
+            <div class="card">
+                <img src="sasuke4.jpg" alt="Jaslog">
+                <h3>JASLOG (LOGO)</h3>
+                <p class="price">Rp 3k - 5k</p>
+                <a href="https://wa.me/6285545245631?text=Bang%20pinzz%20buatkan%20saya%20logo" class="btn-beli">ORDER LOGO</a>
+            </div>
+
+            <div class="card">
+                <img src="sasuke6.jpg" alt="Apk">
+                <h3>APK SERBA GUNA</h3>
+                <p class="price">Rp 1k - 5k</p>
+                <a href="https://wa.me/6285545245631?text=Bang%20pinzz%20beli%20apk%20serba%20guna" class="btn-beli">BELI APK</a>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        function startSystem() {
+            let audio = document.getElementById('sasukeAudio');
+            audio.play().catch(() => console.log("Audio play blocked by browser."));
+
+            document.getElementById('landing').style.display = 'none';
+            document.getElementById('loading-overlay').style.display = 'flex';
+            
+            let width = 0;
+            let bar = document.getElementById('bar');
+            let percentText = document.getElementById('percent');
+            
+            let load = setInterval(() => {
+                if (width >= 100) {
+                    clearInterval(load);
+                    setTimeout(finishLoading, 500);
+                } else {
+                    width++;
+                    bar.style.width = width + '%';
+                    percentText.innerText = width + '%';
+                }
+            }, 30);
+        }
+
+        function finishLoading() {
+            document.getElementById('loading-overlay').style.display = 'none';
+            document.getElementById('shop-section').style.display = 'block';
+        }
+
+        window.onerror = function() {
+            location.reload(); 
+            return true;
+        };
+    </script>
+</body>
+</html>
